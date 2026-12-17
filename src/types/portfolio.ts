@@ -25,7 +25,7 @@ export interface ProjectItem {
   challengesAndLearnings: string[]
   repoUrl: string
   liveUrl?: string
-  previewKind: 'mediq' | 'civiceye' | 'careersync' | 'taskflow' | 'cryptify' | 'busnav' | 'n8n'
+  previewKind: 'glidepad' | 'mediq' | 'civiceye' | 'careersync' | 'taskflow' | 'cryptify' | 'busnav' | 'n8n'
 }
 
 export interface StackGroup {

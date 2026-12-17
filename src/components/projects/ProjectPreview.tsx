@@ -24,6 +24,7 @@ export function ProjectPreview({ project, className }: ProjectPreviewProps) {
       </div>
 
       <div className="aspect-[16/10] w-full p-4 sm:p-5 flex flex-col justify-between bg-[var(--bg)] hairline-grid-bg">
+        {project.previewKind === 'glidepad' && <GlidePadSchematic />}
         {project.previewKind === 'careersync' && <CareerSyncSchematic />}
         {project.previewKind === 'civiceye' && <CivicEyeSchematic />}
         {project.previewKind === 'mediq' && <MediQSchematic />}
@@ -272,6 +273,56 @@ function N8nSchematic() {
       </div>
       <div className="border-t border-[var(--border)] pt-2.5 font-mono text-[10px] text-[var(--text-subtle)]">
         n8n · Telegram · Supabase · LLMs
+      </div>
+    </>
+  )
+}
+
+function GlidePadSchematic() {
+  return (
+    <>
+      <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
+        <div>
+          <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--accent)]">
+            60 Hz WSS · SensorFusionEngine.ts
+          </p>
+          <p className="mt-0.5 text-sm font-medium text-[var(--text)]">
+            Phone IMU Fusion → Win32 SendInput
+          </p>
+        </div>
+        <span className="border border-[var(--border-strong)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+          Local CA TLS
+        </span>
+      </div>
+
+      <div className="my-auto space-y-2 py-3">
+        <div className="grid grid-cols-3 gap-1.5 font-mono text-[10px]">
+          <div className="border border-[var(--border)] bg-[var(--surface)] p-2.5">
+            <span className="block text-[var(--accent)]">01 · Calibrate</span>
+            <span className="text-[var(--text-muted)]">800 ms + ZUPT</span>
+          </div>
+          <div className="border border-[var(--border)] bg-[var(--surface)] p-2.5">
+            <span className="block text-[var(--accent)]">02 · Stream</span>
+            <span className="text-[var(--text-muted)]">wss:// LAN QR</span>
+          </div>
+          <div className="border border-[var(--border)] bg-[var(--surface)] p-2.5">
+            <span className="block text-[var(--accent)]">03 · Inject</span>
+            <span className="text-[var(--text-muted)]">koffi user32.dll</span>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-2 font-mono text-[10px]">
+          <div className="border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[var(--text-muted)]">
+            Client: React PWA · Tactile Mouse
+          </div>
+          <div className="border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[var(--text-muted)]">
+            Host: /host Telemetry &amp; Pause
+          </div>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between border-t border-[var(--border)] pt-2.5 font-mono text-[10px] text-[var(--text-subtle)]">
+        <span>Linear · Balanced · Precision Curves</span>
+        <span>TypeScript · Express · ws</span>
       </div>
     </>
   )

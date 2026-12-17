@@ -2,8 +2,64 @@ import type { ProjectItem } from '@/types/portfolio'
 
 export const PROJECTS: ProjectItem[] = [
   {
-    slug: 'careersync',
+    slug: 'glidepad',
     index: '01',
+    title: 'GlidePad',
+    subtitle: 'Browser-Based Virtual Desktop Mouse via Smartphone IMU',
+    year: '2026',
+    status: 'Full-Stack Build · TypeScript',
+    category: 'Full-Stack',
+    featured: true,
+    summary:
+      'A zero-install virtual desktop mouse for Windows that turns a smartphone into a flat-on-desk wireless mouse using IMU sensor fusion over local Wi-Fi.',
+    overview:
+      'GlidePad pairs a React + TypeScript installable PWA mobile client with a Node.js Windows host server. Using accelerometer and gyroscope sensor fusion, 2-step calibration, and 60 Hz WebSocket streaming over local HTTPS/WSS, it drives native Windows cursor movement, clicks, drag-and-drop, and scrolling via Win32 SendInput without installing a native mobile app.',
+    problem:
+      'Turning a phone into an accurate desk mouse in a browser without native mobile installation requires eliminating IMU sensor drift, aligning wrist orientation, serving Motion/Orientation APIs over trusted LAN HTTPS, and injecting low-latency OS pointer events on Windows.',
+    approach:
+      'Built a unified TypeScript client and server: the browser SensorFusionEngine runs an 800 ms calibration pass, wrist-angle alignment, gyro-assisted Zero-Velocity Update (ZUPT), and 60 Hz WebSocket streaming, while the Express + ws server generates a Local Root CA TLS certificate for LAN pairing via QR code and dispatches pointer input through koffi into user32.dll SendInput.',
+    techStack: [
+      'React.js',
+      'TypeScript',
+      'Vite',
+      'Node.js',
+      'Express.js',
+      'WebSockets (ws)',
+      'Win32 SendInput (koffi)',
+      'PWA',
+      'Self-Signed TLS',
+    ],
+    keyFeatures: [
+      'Zero-install browser mouse client installable as a fullscreen PWA / Chrome App with offline fonts.',
+      'SensorFusionEngine with 800 ms stationary bias calibration, optional "Slide Right" wrist alignment, ZUPT, and continuous auto-zero.',
+      'Configurable pointer acceleration curves (Linear, Balanced, Precision) streamed at 60 Hz over WSS.',
+      'Tactile mobile layout featuring Left/Right click with hold-to-drag haptics, ribbed vertical scroll strip, and palm rest.',
+      'Node.js + Express + koffi host server calling Win32 SendInput (user32.dll) with automatic LAN IPv4 discovery.',
+      'Local Root CA certificate generator, QR pairing with token auth, and PC Host Dashboard (/host) with live IMU telemetry and Pause toggle.',
+    ],
+    architecture: [
+      {
+        layer: 'Mobile PWA Client (/client)',
+        summary: 'React + TypeScript Vite app handling IMU sensor fusion, calibration, haptics, and WebSocket streaming.',
+        modules: ['engine/SensorFusionEngine.ts', 'components/MobileMouse.tsx', 'components/HostDashboard.tsx', 'components/TelemetryVisualizer.tsx'],
+      },
+      {
+        layer: 'Windows Host Server (/server)',
+        summary: 'Express + ws server handling LAN discovery, local Root CA TLS certificates, token pairing, and Win32 pointer injection.',
+        modules: ['src/index.ts', 'src/mouse.ts', 'src/certs.ts', 'src/network.ts', 'src/trust-cert.ts'],
+      },
+    ],
+    challengesAndLearnings: [
+      'Eliminating accelerometer integration drift on a flat desk using gyro-assisted Zero-Velocity Update (ZUPT), exponential velocity damping, and minor-axis stabilization.',
+      'Enabling browser DeviceMotion/DeviceOrientation APIs and PWA installation on LAN IP addresses by generating and trusting a Local Root CA (glidepad-ca.crt).',
+      'Binding Node.js directly to Windows user32.dll SendInput via koffi for sub-millisecond cursor updates alongside a /host telemetry dashboard.',
+    ],
+    repoUrl: 'https://github.com/milanmurali/glidepad',
+    previewKind: 'glidepad',
+  },
+  {
+    slug: 'careersync',
+    index: '02',
     title: 'CareerSync',
     subtitle: 'Internal Placement Management & Job Tracking Platform',
     year: '2025 — 2026',
@@ -65,7 +121,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: 'civiceye',
-    index: '02',
+    index: '03',
     title: 'CivicEye',
     subtitle: 'Citizen Complaint & Reporting System',
     year: '2025 — 2026',
@@ -128,7 +184,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: 'mediq',
-    index: '03',
+    index: '04',
     title: 'MediQ',
     subtitle: 'Self-Service Patient Registration Kiosk',
     year: '2026',
@@ -192,7 +248,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: 'taskflow',
-    index: '04',
+    index: '05',
     title: 'TaskFlow',
     subtitle: 'Minimal Full-Stack Task Manager',
     year: '2025',
@@ -246,7 +302,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: 'cryptify',
-    index: '05',
+    index: '06',
     title: 'Cryptify',
     subtitle: 'Cryptocurrency Market Explorer',
     year: '2024 — 2025',
@@ -291,7 +347,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: 'busnav',
-    index: '06',
+    index: '07',
     title: 'BusNav',
     subtitle: 'Urban Public Transit & Route Platform',
     year: '2024',
@@ -328,7 +384,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: 'n8n-workflows',
-    index: '07',
+    index: '08',
     title: 'n8n Automations',
     subtitle: 'Amelie RSS Digest & Takashi AI Memory Assistant',
     year: '2026',

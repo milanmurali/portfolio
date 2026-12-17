@@ -10,7 +10,7 @@ import { FeaturedProjectRow } from '@/components/projects/FeaturedProjectRow'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 
-const TECH_FILTERS = ['All', 'React', 'Node.js', 'Python', 'MongoDB', 'SQLite', 'n8n'] as const
+const TECH_FILTERS = ['All', 'React', 'TypeScript', 'Node.js', 'Python', 'MongoDB', 'SQLite', 'n8n'] as const
 type TechFilter = (typeof TECH_FILTERS)[number]
 
 export function ProjectsPage() {
